@@ -67,7 +67,7 @@ export default function Dashboard() {
           </Button>
           <Button
             onClick={() => setLocation("/workout-selection")}
-            className="bg-holdUp-secondary text-white p-4 h-auto flex flex-col items-center space-y-2 hover:bg-green-700"
+            className="bg-holdUp-secondary text-white p-4 h-auto flex flex-col items-center space-y-2 hover:bg-opacity-80"
           >
             <Play className="w-6 h-6" />
             <span className="text-sm font-medium">Start Workout</span>

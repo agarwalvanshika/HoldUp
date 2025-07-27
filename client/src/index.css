@@ -24,14 +24,14 @@
   --ring: hsl(213, 8%, 13%);
   --radius: 0.5rem;
   
-  /* Custom HoldUp colors */
-  --holdUp-primary: hsl(207, 72%, 42%);
-  --holdUp-primary-dark: hsl(211, 72%, 38%);
-  --holdUp-secondary: hsl(122, 39%, 49%);
-  --holdUp-accent: hsl(14, 88%, 55%);
-  --holdUp-surface: hsl(60, 9%, 98%);
-  --holdUp-text-primary: hsl(213, 8%, 13%);
-  --holdUp-text-secondary: hsl(213, 5%, 46%);
+  /* Custom HoldUp colors - Beige, Pastel Pink, Pastel Green */
+  --holdUp-primary: hsl(340, 46%, 78%);
+  --holdUp-primary-dark: hsl(340, 46%, 70%);
+  --holdUp-secondary: hsl(120, 30%, 75%);
+  --holdUp-accent: hsl(39, 60%, 85%);
+  --holdUp-surface: hsl(39, 40%, 95%);
+  --holdUp-text-primary: hsl(30, 15%, 25%);
+  --holdUp-text-secondary: hsl(30, 10%, 50%);
 }
 
 .dark {

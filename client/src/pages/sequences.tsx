@@ -150,7 +150,7 @@ export default function Sequences() {
                     <div className="flex space-x-2">
                       <Button
                         onClick={() => startWorkout(sequence)}
-                        className="bg-holdUp-secondary text-white px-3 py-2 text-sm font-medium hover:bg-green-700"
+                        className="bg-holdUp-secondary text-white px-3 py-2 text-sm font-medium hover:bg-opacity-80"
                       >
                         <Play className="w-4 h-4 mr-1" />
                         Start

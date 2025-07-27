@@ -27,10 +27,10 @@ export default function WorkoutSummary() {
   }
 
   const formatDuration = () => {
-    if (!workout.endTime) return "N/A";
+    if (!workout.endTime) return "0:00";
     const start = new Date(workout.startTime);
     const end = new Date(workout.endTime);
-    const diffMinutes = Math.floor((end.getTime() - start.getTime()) / (1000 * 60));
+    const diffMinutes = Math.max(0, Math.floor((end.getTime() - start.getTime()) / (1000 * 60)));
     const hours = Math.floor(diffMinutes / 60);
     const minutes = diffMinutes % 60;
     return hours > 0 ? `${hours}:${minutes.toString().padStart(2, '0')}` : `${minutes}:00`;

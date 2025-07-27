@@ -220,8 +220,9 @@ export default function ActiveWorkout() {
                       <Input
                         type="number"
                         placeholder="0"
+                        min="0"
                         value={set.weight || ""}
-                        onChange={(e) => updateSet(index, 'weight', parseInt(e.target.value) || 0)}
+                        onChange={(e) => updateSet(index, 'weight', Math.max(0, parseInt(e.target.value) || 0))}
                         disabled={set.completed}
                         className="text-center"
                       />
@@ -231,8 +232,9 @@ export default function ActiveWorkout() {
                       <Input
                         type="number"
                         placeholder="0"
+                        min="0"
                         value={set.reps || ""}
-                        onChange={(e) => updateSet(index, 'reps', parseInt(e.target.value) || 0)}
+                        onChange={(e) => updateSet(index, 'reps', Math.max(0, parseInt(e.target.value) || 0))}
                         disabled={set.completed}
                         className="text-center"
                       />
@@ -243,8 +245,8 @@ export default function ActiveWorkout() {
                         disabled={set.completed}
                         className={`w-full p-2 text-sm font-medium ${
                           set.completed 
-                            ? 'bg-green-500 text-white' 
-                            : 'bg-holdUp-secondary text-white hover:bg-green-700'
+                            ? 'bg-holdUp-secondary text-white opacity-75' 
+                            : 'bg-holdUp-secondary text-white hover:bg-opacity-80'
                         }`}
                       >
                         {set.completed ? <Check className="w-4 h-4" /> : "✓"}
