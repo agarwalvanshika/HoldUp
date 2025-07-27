@@ -43,9 +43,10 @@ Preferred communication style: Simple, everyday language.
 
 ### Storage Layer (server/storage.ts)
 - **Interface-based Design**: IStorage interface for flexible implementations
-- **Memory Storage**: Development/testing implementation
+- **Database Storage**: PostgreSQL implementation using Drizzle ORM
 - **Database Operations**: CRUD operations for sequences and workouts
 - **Data Relationships**: Workouts linked to sequences with aggregated statistics
+- **Migration**: Successfully migrated from memory storage to persistent database (January 2025)
 
 ### API Routes (server/routes.ts)
 - **RESTful Design**: Standard HTTP methods for resource management
@@ -125,3 +126,12 @@ Preferred communication style: Simple, everyday language.
 - Static file serving capability for client assets
 
 The application follows modern full-stack TypeScript patterns with type safety across the entire stack, from database schema to client-side forms. The architecture supports both development flexibility and production scalability.
+
+## Recent Changes
+
+### Database Migration (January 2025)
+- Migrated from in-memory storage to PostgreSQL database
+- Added database connection layer with Neon Database integration  
+- Updated storage implementation to use Drizzle ORM
+- All workout sequences and workouts now persist across application restarts
+- Schema pushed successfully with proper table creation

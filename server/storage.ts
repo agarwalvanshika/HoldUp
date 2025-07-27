@@ -1,5 +1,7 @@
-import { type WorkoutSequence, type InsertWorkoutSequence, type Workout, type InsertWorkout, type WorkoutExercise } from "@shared/schema";
+import { type WorkoutSequence, type InsertWorkoutSequence, type Workout, type InsertWorkout, type WorkoutExercise, workoutSequences, workouts } from "@shared/schema";
 import { randomUUID } from "crypto";
+import { db } from "./db";
+import { eq, desc } from "drizzle-orm";
 
 export interface IStorage {
   // Workout Sequences
@@ -104,4 +106,75 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+export class DatabaseStorage implements IStorage {
+  async getWorkoutSequences(): Promise<WorkoutSequence[]> {
+    const sequences = await db.select().from(workoutSequences).orderBy(desc(workoutSequences.createdAt));
+    return sequences;
+  }
+
+  async getWorkoutSequence(id: string): Promise<WorkoutSequence | undefined> {
+    const [sequence] = await db.select().from(workoutSequences).where(eq(workoutSequences.id, id));
+    return sequence || undefined;
+  }
+
+  async createWorkoutSequence(insertSequence: InsertWorkoutSequence): Promise<WorkoutSequence> {
+    const [sequence] = await db
+      .insert(workoutSequences)
+      .values(insertSequence)
+      .returning();
+    return sequence;
+  }
+
+  async deleteWorkoutSequence(id: string): Promise<boolean> {
+    const result = await db.delete(workoutSequences).where(eq(workoutSequences.id, id));
+    return (result.rowCount || 0) > 0;
+  }
+
+  async getWorkouts(): Promise<Workout[]> {
+    const workoutList = await db.select().from(workouts).orderBy(desc(workouts.startTime));
+    return workoutList;
+  }
+
+  async getWorkout(id: string): Promise<Workout | undefined> {
+    const [workout] = await db.select().from(workouts).where(eq(workouts.id, id));
+    return workout || undefined;
+  }
+
+  async getRecentWorkouts(limit: number = 10): Promise<Workout[]> {
+    const workoutList = await db
+      .select()
+      .from(workouts)
+      .where(eq(workouts.isCompleted, true))
+      .orderBy(desc(workouts.startTime))
+      .limit(limit);
+    return workoutList;
+  }
+
+  async createWorkout(insertWorkout: InsertWorkout): Promise<Workout> {
+    const [workout] = await db
+      .insert(workouts)
+      .values(insertWorkout)
+      .returning();
+    return workout;
+  }
+
+  async updateWorkout(id: string, updates: Partial<Workout>): Promise<Workout | undefined> {
+    const [workout] = await db
+      .update(workouts)
+      .set(updates)
+      .where(eq(workouts.id, id))
+      .returning();
+    return workout || undefined;
+  }
+
+  async getWorkoutsBySequence(sequenceId: string): Promise<Workout[]> {
+    const workoutList = await db
+      .select()
+      .from(workouts)
+      .where(eq(workouts.sequenceId, sequenceId))
+      .orderBy(desc(workouts.startTime));
+    return workoutList.filter(w => w.isCompleted);
+  }
+}
+
+export const storage = new DatabaseStorage();
