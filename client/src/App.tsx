@@ -9,12 +9,14 @@ import CreateSequence from "@/pages/create-sequence";
 import WorkoutSelection from "@/pages/workout-selection";
 import ActiveWorkout from "@/pages/active-workout";
 import WorkoutSummary from "@/pages/workout-summary";
+import Sequences from "@/pages/sequences";
 import BottomNavigation from "@/components/ui/bottom-navigation";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Dashboard} />
+      <Route path="/sequences" component={Sequences} />
       <Route path="/create-sequence" component={CreateSequence} />
       <Route path="/workout-selection" component={WorkoutSelection} />
       <Route path="/active-workout/:sequenceId" component={ActiveWorkout} />

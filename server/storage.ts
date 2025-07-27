@@ -1,4 +1,4 @@
-import { type WorkoutSequence, type InsertWorkoutSequence, type Workout, type InsertWorkout } from "@shared/schema";
+import { type WorkoutSequence, type InsertWorkoutSequence, type Workout, type InsertWorkout, type WorkoutExercise } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -40,8 +40,10 @@ export class MemStorage implements IStorage {
   async createWorkoutSequence(insertSequence: InsertWorkoutSequence): Promise<WorkoutSequence> {
     const id = randomUUID();
     const sequence: WorkoutSequence = {
-      ...insertSequence,
       id,
+      name: insertSequence.name,
+      description: insertSequence.description || null,
+      exercises: insertSequence.exercises as string[],
       createdAt: new Date(),
     };
     this.workoutSequences.set(id, sequence);
@@ -71,8 +73,16 @@ export class MemStorage implements IStorage {
   async createWorkout(insertWorkout: InsertWorkout): Promise<Workout> {
     const id = randomUUID();
     const workout: Workout = {
-      ...insertWorkout,
       id,
+      sequenceId: insertWorkout.sequenceId,
+      sequenceName: insertWorkout.sequenceName,
+      startTime: insertWorkout.startTime,
+      endTime: insertWorkout.endTime || null,
+      exercises: insertWorkout.exercises as WorkoutExercise[],
+      isCompleted: insertWorkout.isCompleted || false,
+      totalSets: insertWorkout.totalSets || 0,
+      totalReps: insertWorkout.totalReps || 0,
+      totalWeight: insertWorkout.totalWeight || 0,
     };
     this.workouts.set(id, workout);
     return workout;

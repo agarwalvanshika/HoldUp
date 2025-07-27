@@ -39,18 +39,18 @@ export default function WorkoutSummary() {
   const getProgressHighlights = () => {
     const highlights = [];
     
-    if (workout.totalWeight > 2000) {
+    if ((workout.totalWeight || 0) > 2000) {
       highlights.push({
         title: "Volume Achievement!",
-        description: `Moved ${workout.totalWeight.toLocaleString()} lbs total weight`,
+        description: `Moved ${(workout.totalWeight || 0).toLocaleString()} lbs total weight`,
         type: "achievement"
       });
     }
     
-    if (workout.totalSets >= 15) {
+    if ((workout.totalSets || 0) >= 15) {
       highlights.push({
         title: "High Volume Session",
-        description: `Completed ${workout.totalSets} sets - great endurance!`,
+        description: `Completed ${workout.totalSets || 0} sets - great endurance!`,
         type: "volume"
       });
     }
@@ -103,7 +103,7 @@ export default function WorkoutSummary() {
               <div className="text-sm text-holdUp-text-secondary">Total Reps</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-holdUp-primary">{workout.totalWeight.toLocaleString()}</div>
+              <div className="text-2xl font-bold text-holdUp-primary">{(workout.totalWeight || 0).toLocaleString()}</div>
               <div className="text-sm text-holdUp-text-secondary">lbs Moved</div>
             </div>
           </div>
