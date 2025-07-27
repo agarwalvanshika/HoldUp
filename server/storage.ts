@@ -120,7 +120,11 @@ export class DatabaseStorage implements IStorage {
   async createWorkoutSequence(insertSequence: InsertWorkoutSequence): Promise<WorkoutSequence> {
     const [sequence] = await db
       .insert(workoutSequences)
-      .values(insertSequence)
+      .values({
+        name: insertSequence.name,
+        description: insertSequence.description,
+        exercises: insertSequence.exercises as string[],
+      })
       .returning();
     return sequence;
   }
@@ -153,7 +157,17 @@ export class DatabaseStorage implements IStorage {
   async createWorkout(insertWorkout: InsertWorkout): Promise<Workout> {
     const [workout] = await db
       .insert(workouts)
-      .values(insertWorkout)
+      .values({
+        sequenceId: insertWorkout.sequenceId,
+        sequenceName: insertWorkout.sequenceName,
+        startTime: insertWorkout.startTime,
+        endTime: insertWorkout.endTime,
+        exercises: insertWorkout.exercises as WorkoutExercise[],
+        isCompleted: insertWorkout.isCompleted,
+        totalSets: insertWorkout.totalSets,
+        totalReps: insertWorkout.totalReps,
+        totalWeight: insertWorkout.totalWeight,
+      })
       .returning();
     return workout;
   }

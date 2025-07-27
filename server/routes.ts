@@ -86,7 +86,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/workouts", async (req, res) => {
     try {
-      const validatedData = insertWorkoutSchema.parse(req.body);
+      // Convert date strings to Date objects
+      const bodyWithDates = {
+        ...req.body,
+        startTime: new Date(req.body.startTime),
+        endTime: req.body.endTime ? new Date(req.body.endTime) : null,
+      };
+      
+      const validatedData = insertWorkoutSchema.parse(bodyWithDates);
       const workout = await storage.createWorkout(validatedData);
       res.status(201).json(workout);
     } catch (error) {
@@ -99,7 +106,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.patch("/api/workouts/:id", async (req, res) => {
     try {
-      const workout = await storage.updateWorkout(req.params.id, req.body);
+      // Convert date strings to Date objects if present
+      const updates = { ...req.body };
+      if (updates.startTime) updates.startTime = new Date(updates.startTime);
+      if (updates.endTime) updates.endTime = new Date(updates.endTime);
+      
+      const workout = await storage.updateWorkout(req.params.id, updates);
       if (!workout) {
         return res.status(404).json({ message: "Workout not found" });
       }
