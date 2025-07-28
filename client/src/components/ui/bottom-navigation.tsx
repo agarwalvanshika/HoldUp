@@ -1,5 +1,5 @@
 import { useLocation } from "wouter";
-import { Home, List, Play, Plus } from "lucide-react";
+import { Home, List, Play, User } from "lucide-react";
 
 export default function BottomNavigation() {
   const [location, setLocation] = useLocation();
@@ -8,7 +8,7 @@ export default function BottomNavigation() {
     { path: "/", icon: Home, label: "Home" },
     { path: "/sequences", icon: List, label: "Sequences" },
     { path: "/workout-selection", icon: Play, label: "Workout" },
-    { path: "/create-sequence", icon: Plus, label: "Create" },
+    { path: "/profile", icon: User, label: "Profile" },
   ];
 
   return (

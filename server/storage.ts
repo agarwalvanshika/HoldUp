@@ -1,4 +1,4 @@
-import { type WorkoutSequence, type InsertWorkoutSequence, type Workout, type InsertWorkout, type WorkoutExercise, workoutSequences, workouts } from "@shared/schema";
+import { type WorkoutSequence, type InsertWorkoutSequence, type Workout, type InsertWorkout, type WorkoutExercise, type User, type UpsertUser, workoutSequences, workouts, users } from "@shared/schema";
 import { randomUUID } from "crypto";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
@@ -17,6 +17,10 @@ export interface IStorage {
   createWorkout(workout: InsertWorkout): Promise<Workout>;
   updateWorkout(id: string, updates: Partial<Workout>): Promise<Workout | undefined>;
   getWorkoutsBySequence(sequenceId: string): Promise<Workout[]>;
+
+  // User operations (required for Replit Auth)
+  getUser(id: string): Promise<User | undefined>;
+  upsertUser(user: UpsertUser): Promise<User>;
 }
 
 export class MemStorage implements IStorage {
@@ -104,6 +108,26 @@ export class MemStorage implements IStorage {
       .filter(w => w.sequenceId === sequenceId && w.isCompleted)
       .sort((a, b) => new Date(b.startTime).getTime() - new Date(a.startTime).getTime());
   }
+
+  // User operations (required for Replit Auth)
+  async getUser(id: string): Promise<User | undefined> {
+    // In memory storage doesn't persist users - would need to be implemented
+    return undefined;
+  }
+
+  async upsertUser(userData: UpsertUser): Promise<User> {
+    // In memory storage doesn't persist users - would need to be implemented
+    const user: User = {
+      id: userData.id || randomUUID(),
+      email: userData.email || null,
+      firstName: userData.firstName || null,
+      lastName: userData.lastName || null,
+      profileImageUrl: userData.profileImageUrl || null,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    return user;
+  }
 }
 
 export class DatabaseStorage implements IStorage {
@@ -188,6 +212,27 @@ export class DatabaseStorage implements IStorage {
       .where(eq(workouts.sequenceId, sequenceId))
       .orderBy(desc(workouts.startTime));
     return workoutList.filter(w => w.isCompleted);
+  }
+
+  // User operations (required for Replit Auth)
+  async getUser(id: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user;
+  }
+
+  async upsertUser(userData: UpsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values(userData)
+      .onConflictDoUpdate({
+        target: users.id,
+        set: {
+          ...userData,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return user;
   }
 }
 
